@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, stat } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
@@ -9,16 +9,27 @@ const projectRoot = process.cwd();
 
 describe("export CLI", () => {
   it("exports PDF and Word documents", async () => {
-    const directory = await mkdtemp(path.join(os.tmpdir(), "markdown-publisher-export-cli-"));
-    const pdfPath = path.join(directory, "sample.pdf");
-    const wordPath = path.join(directory, "sample.docx");
     const samplePath = path.join(projectRoot, "examples/sample.md");
+    const pdfPath = path.join(projectRoot, "export/sample/sample.pdf");
+    const wordPath = path.join(projectRoot, "export/sample/sample.docx");
 
-    await runCli(["export", samplePath, "--format", "pdf", "--output", pdfPath]);
-    await runCli(["export", samplePath, "--format", "word", "--output", wordPath]);
+    await rm(path.join(projectRoot, "export/sample"), { recursive: true, force: true });
+
+    await runCli(["export", samplePath, "--format", "pdf"]);
+    await runCli(["export", samplePath, "--format", "word"]);
 
     await expectFile(pdfPath, "%PDF");
     await expectFile(wordPath, "PK");
+  }, 20_000);
+
+  it("still supports explicit output file overrides", async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), "markdown-publisher-export-cli-"));
+    const pdfPath = path.join(directory, "custom.pdf");
+    const samplePath = path.join(projectRoot, "examples/sample.md");
+
+    await runCli(["export", samplePath, "--format", "pdf", "--output", pdfPath]);
+
+    await expectFile(pdfPath, "%PDF");
   }, 20_000);
 });
 

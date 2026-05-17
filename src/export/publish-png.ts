@@ -9,6 +9,8 @@ import { getProjectRoot } from "../shared/project-root.js";
 import { diagramPngPath } from "../shared/paths.js";
 
 const projectRoot = getProjectRoot(import.meta.url);
+const PRINT_DEVICE_SCALE_FACTOR = 3;
+const PRINT_VIEWPORT = { width: 2400, height: 1800 };
 
 export interface PublishPngInput {
   document: MarkdownDocument;
@@ -24,7 +26,10 @@ export async function exportMermaidPngs(input: PublishPngInput): Promise<Diagram
   const browser = await chromium.launch();
 
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+    const page = await browser.newPage({
+      deviceScaleFactor: PRINT_DEVICE_SCALE_FACTOR,
+      viewport: PRINT_VIEWPORT
+    });
     const assets: DiagramAsset[] = [];
 
     for (const diagram of input.document.diagrams) {
@@ -37,8 +42,8 @@ export async function exportMermaidPngs(input: PublishPngInput): Promise<Diagram
         diagramId: diagram.id,
         diagramIndex: diagram.index,
         outputPath,
-        width: Math.round(box?.width ?? 0),
-        height: Math.round(box?.height ?? 0)
+        width: Math.round((box?.width ?? 0) * PRINT_DEVICE_SCALE_FACTOR),
+        height: Math.round((box?.height ?? 0) * PRINT_DEVICE_SCALE_FACTOR)
       });
     }
 
@@ -72,9 +77,9 @@ function renderDiagramHtml(diagram: MermaidDiagram, stylesheets: StylesheetSet):
   <head>
     <meta charset="utf-8" />
     <style>
-      body { margin: 0; padding: 24px; background: white; font-family: system-ui, sans-serif; }
-      #capture { display: inline-block; background: white; padding: 16px; }
-      .mermaid { min-width: 320px; }
+      body { margin: 0; padding: 64px; background: white; font-family: system-ui, sans-serif; }
+      #capture { display: inline-block; background: white; padding: 48px; }
+      .mermaid { min-width: 1600px; font-size: 24px; }
       ${stylesheets.diagramCss ?? ""}
     </style>
   </head>

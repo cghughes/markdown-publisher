@@ -30,36 +30,36 @@ Expected result:
 ## 4. Validate PDF Export
 
 ```bash
-npm run dev -- export ./examples/sample.md --format pdf --output ./dist/sample.pdf
+npm run dev -- export ./examples/sample.md --format pdf
 ```
 
 Expected result:
 
-- `dist/sample.pdf` exists.
+- `export/sample/sample.pdf` exists.
 - The PDF contains rendered markdown and Mermaid diagrams.
 
 ## 5. Validate Word Export
 
 ```bash
-npm run dev -- export ./examples/sample.md --format word --output ./dist/sample.docx
+npm run dev -- export ./examples/sample.md --format word
 ```
 
 Expected result:
 
-- `dist/sample.docx` exists.
+- `export/sample/sample.docx` exists.
 - The Word document contains the document content and rendered diagrams.
 
 ## 6. Validate Publish Mode
 
 ```bash
-npm run dev -- publish ./examples/sample.md --output ./dist/linkedin-images
+npm run dev -- publish ./examples/sample.md
 ```
 
 Expected result:
 
-- The output directory contains exactly one PNG per Mermaid diagram in the source
+- `export/sample/` contains exactly one PNG per Mermaid diagram in the source
   markdown file.
-- Each PNG is non-empty and visually represents its source diagram.
+- Each PNG is non-empty, high resolution, and visually represents its source diagram.
 
 ## 7. Validate Error Handling
 
@@ -83,5 +83,5 @@ Validation status on 2026-05-17:
 - Lint, TypeScript build, unit tests, integration tests, and browser tests pass.
 - PDF export creates a non-empty local PDF.
 - Word export creates a non-empty local DOCX.
-- Publish mode creates exactly two PNG files for `examples/sample.md`.
+- Publish mode creates exactly two high-resolution PNG files for `examples/sample.md`.
 - No manual validation gaps are recorded for the initial local workflow.

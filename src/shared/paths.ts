@@ -71,6 +71,11 @@ export function defaultOutputBase(sourcePath: string): string {
   return path.join(parsed.dir, parsed.name);
 }
 
+export function defaultExportDirectory(sourcePath: string, cwd = process.cwd()): string {
+  const baseName = path.parse(sourcePath).name;
+  return path.resolve(cwd, "export", baseName);
+}
+
 export async function resolveOutputFile(
   sourcePath: string,
   requestedOutput: string | undefined,
@@ -78,7 +83,7 @@ export async function resolveOutputFile(
 ): Promise<string> {
   const outputPath = requestedOutput
     ? resolvePath(requestedOutput)
-    : `${defaultOutputBase(sourcePath)}.${extension}`;
+    : path.join(defaultExportDirectory(sourcePath), `${path.parse(sourcePath).name}.${extension}`);
 
   const parsed = path.parse(outputPath);
   const finalPath = parsed.ext ? outputPath : `${outputPath}.${extension}`;
@@ -96,7 +101,7 @@ export async function resolveOutputFile(
 export async function resolvePublishDirectory(sourcePath: string, requestedOutput?: string): Promise<string> {
   const directory = requestedOutput
     ? resolvePath(requestedOutput)
-    : `${defaultOutputBase(sourcePath)}-diagrams`;
+    : defaultExportDirectory(sourcePath);
 
   try {
     await mkdir(directory, { recursive: true });

@@ -69,14 +69,20 @@ npm run dev -- preview ./examples/sample.md
 Export a PDF:
 
 ```bash
-mp export ./examples/sample.md --format pdf --output ./examples/out/sample.pdf
+mp export ./examples/sample.md --format pdf
 ```
 
 Export a Word document:
 
 ```bash
-mp export ./examples/sample.md --format word --output ./examples/out/sample.docx
+mp export ./examples/sample.md --format word
 ```
+
+Exports are written to `./export/<markdown filename>/` from the current working
+directory. For example, exporting `./examples/sample.md` writes:
+
+- `./export/sample/sample.pdf`
+- `./export/sample/sample.docx`
 
 The export commands use the same markdown parsing and stylesheet inputs as preview
 mode:
@@ -84,8 +90,7 @@ mode:
 ```bash
 mp export ./examples/sample.md --format pdf \
   --document-style ./examples/document.css \
-  --diagram-style ./examples/diagram.css \
-  --output ./examples/out/styled-sample.pdf
+  --diagram-style ./examples/diagram.css
 ```
 
 ## Publish Diagram PNGs
@@ -93,9 +98,11 @@ mp export ./examples/sample.md --format pdf \
 Generate one PNG file for each Mermaid diagram in a markdown file:
 
 ```bash
-mp publish ./examples/sample.md --output ./examples/out/linkedin-images
+mp publish ./examples/sample.md
 ```
 
+Published PNGs are written to the same `./export/<markdown filename>/` folder as
+document exports. Images are rendered at high resolution for print-quality output.
 If the markdown file has no Mermaid diagrams, publish mode completes with zero
 generated files.
 

@@ -35,4 +35,6 @@ async function expectPng(filePath: string): Promise<void> {
   expect(stats.size).toBeGreaterThan(0);
   const content = await readFile(filePath);
   expect([...content.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+  expect(content.readUInt32BE(16)).toBeGreaterThanOrEqual(2400);
+  expect(content.readUInt32BE(20)).toBeGreaterThanOrEqual(900);
 }

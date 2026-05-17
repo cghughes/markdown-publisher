@@ -26,6 +26,26 @@ describe("web export routes", () => {
       await session.close();
     }
   }, 20_000);
+
+  it("defaults web exports to ./export/<markdown filename>/", async () => {
+    const defaultDirectory = path.join(process.cwd(), "export/sample");
+    await import("node:fs/promises").then(({ rm }) => rm(defaultDirectory, { recursive: true, force: true }));
+    const session = await startPreviewSession("examples/sample.md", { port: 4834 });
+
+    try {
+      const response = await fetch(`${session.url}/exports/pdf`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      expect(response.ok).toBe(true);
+      const payload = await response.json();
+      expect(payload.outputs).toEqual([path.join(defaultDirectory, "sample.pdf")]);
+      await expectFile(path.join(defaultDirectory, "sample.pdf"), "%PDF");
+    } finally {
+      await session.close();
+    }
+  }, 20_000);
 });
 
 async function postExport(baseUrl: string, endpoint: string, output: string): Promise<{ outputs: string[] }> {
