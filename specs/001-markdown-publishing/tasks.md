@@ -125,20 +125,20 @@ for the same input file and confirm equivalent generated output documents exist.
 
 ### Tests for User Story 3
 
-- [ ] T042 [P] [US3] Add CLI export contract tests for PDF and Word commands in `tests/integration/export-cli.test.ts`
-- [ ] T043 [P] [US3] Add web export route tests for PDF and Word actions in `tests/integration/export-web.test.ts`
-- [ ] T044 [P] [US3] Add browser PDF export validation in `tests/browser/pdf-export.spec.ts`
-- [ ] T045 [P] [US3] Add Word export validation in `tests/integration/word-export.test.ts`
+- [X] T042 [P] [US3] Add CLI export contract tests for PDF and Word commands in `tests/integration/export-cli.test.ts`
+- [X] T043 [P] [US3] Add web export route tests for PDF and Word actions in `tests/integration/export-web.test.ts`
+- [X] T044 [P] [US3] Add browser PDF export validation in `tests/browser/pdf-export.spec.ts`
+- [X] T045 [P] [US3] Add Word export validation in `tests/integration/word-export.test.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T046 [US3] Implement shared export job orchestration in `src/export/export-job.ts`
-- [ ] T047 [US3] Implement browser-backed PDF export in `src/export/pdf.ts`
-- [ ] T048 [US3] Implement Word document export from the parsed document model in `src/export/word.ts`
-- [ ] T049 [US3] Implement `export` CLI command in `src/cli/commands/export.ts`
-- [ ] T050 [US3] Add PDF and Word export web routes in `src/server/routes.ts`
-- [ ] T051 [US3] Add export controls to the browser preview client in `src/preview/preview.ts`
-- [ ] T052 [US3] Add export output path validation and errors in `src/shared/paths.ts`
+- [X] T046 [US3] Implement shared export job orchestration in `src/export/export-job.ts`
+- [X] T047 [US3] Implement browser-backed PDF export in `src/export/pdf.ts`
+- [X] T048 [US3] Implement Word document export from the parsed document model in `src/export/word.ts`
+- [X] T049 [US3] Implement `export` CLI command in `src/cli/commands/export.ts`
+- [X] T050 [US3] Add PDF and Word export web routes in `src/server/routes.ts`
+- [X] T051 [US3] Add export controls to the browser preview client in `src/preview/preview.ts`
+- [X] T052 [US3] Add export output path validation and errors in `src/shared/paths.ts`
 
 **Checkpoint**: User Stories 1, 2, and 3 all work independently.
 

@@ -66,3 +66,7 @@ export function mermaidRenderFailed(diagramIndex: number, detail?: string): Mark
     detail
   );
 }
+
+export function outputUnwritable(path: string, detail?: string): MarkdownPublisherError {
+  return new MarkdownPublisherError("OUTPUT_UNWRITABLE", "Output path cannot be written", detail ?? path);
+}

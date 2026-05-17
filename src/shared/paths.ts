@@ -6,7 +6,8 @@ import {
   missingInput,
   missingStylesheet,
   unreadableInput,
-  unreadableStylesheet
+  unreadableStylesheet,
+  outputUnwritable
 } from "./errors.js";
 
 export function resolvePath(inputPath: string, cwd = process.cwd()): string {
@@ -68,4 +69,26 @@ export async function ensureOutputDirectory(directoryPath: string): Promise<stri
 export function defaultOutputBase(sourcePath: string): string {
   const parsed = path.parse(sourcePath);
   return path.join(parsed.dir, parsed.name);
+}
+
+export async function resolveOutputFile(
+  sourcePath: string,
+  requestedOutput: string | undefined,
+  extension: string
+): Promise<string> {
+  const outputPath = requestedOutput
+    ? resolvePath(requestedOutput)
+    : `${defaultOutputBase(sourcePath)}.${extension}`;
+
+  const parsed = path.parse(outputPath);
+  const finalPath = parsed.ext ? outputPath : `${outputPath}.${extension}`;
+
+  try {
+    await mkdir(path.dirname(finalPath), { recursive: true });
+    await access(path.dirname(finalPath));
+  } catch (error) {
+    throw outputUnwritable(finalPath, error instanceof Error ? error.message : undefined);
+  }
+
+  return finalPath;
 }

@@ -4,6 +4,7 @@ import express, { type Express } from "express";
 
 import type { PreviewSession } from "../render/document-model.js";
 import { renderDocumentHtml } from "../render/markdown.js";
+import { runExportJob } from "../export/export-job.js";
 import { getProjectRoot } from "../shared/project-root.js";
 import type { PreviewEvents } from "./preview-events.js";
 
@@ -32,6 +33,38 @@ export function registerRoutes(app: Express, context: RouteContext): void {
         diagrams: session.document.diagrams,
         stylesheets: session.stylesheets
       });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post("/exports/pdf", async (request, response, next) => {
+    try {
+      const session = await context.getSession();
+      const job = await runExportJob({
+        document: session.document,
+        stylesheets: session.stylesheets,
+        format: "pdf",
+        output: request.body?.output,
+        trigger: "web"
+      });
+      response.json({ outputs: job.outputs });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post("/exports/word", async (request, response, next) => {
+    try {
+      const session = await context.getSession();
+      const job = await runExportJob({
+        document: session.document,
+        stylesheets: session.stylesheets,
+        format: "word",
+        output: request.body?.output,
+        trigger: "web"
+      });
+      response.json({ outputs: job.outputs });
     } catch (error) {
       next(error);
     }

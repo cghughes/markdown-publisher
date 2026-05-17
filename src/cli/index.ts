@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { Command } from "commander";
 
+import { registerExportCommand } from "./commands/export.js";
 import { registerPreviewCommand } from "./commands/preview.js";
 import { formatError } from "../shared/errors.js";
 
@@ -27,6 +28,7 @@ Examples:
   });
 
   registerPreviewCommand(program);
+  registerExportCommand(program);
 
   return program;
 }

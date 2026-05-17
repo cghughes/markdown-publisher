@@ -1,6 +1,7 @@
 import mermaid from "/vendor/mermaid.esm.min.mjs";
 
 const documentRoot = document.querySelector("#document");
+const toolbar = document.querySelector("#toolbar");
 
 mermaid.initialize({
   startOnLoad: false,
@@ -40,6 +41,27 @@ async function renderDocument() {
   });
 }
 
+function setupExportControls() {
+  if (!toolbar) return;
+
+  toolbar.addEventListener("click", async (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    const format = target.dataset.exportFormat;
+    if (!format) return;
+
+    const endpoint = format === "word" ? "/exports/word" : "/exports/pdf";
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({})
+    });
+    const result = await response.json();
+    target.setAttribute("data-last-output", result.outputs?.[0] ?? "");
+  });
+}
+
 function subscribeToRefresh() {
   const events = new EventSource("/events");
   events.addEventListener("open", () => {
@@ -51,4 +73,5 @@ function subscribeToRefresh() {
 }
 
 await renderDocument();
+setupExportControls();
 subscribeToRefresh();
