@@ -69,3 +69,19 @@ unreadable stylesheet path, and malformed Mermaid syntax.
 Expected result:
 
 - Each failure identifies the failed file, diagram, stylesheet, output, or operation.
+
+## Automated Validation
+
+The current implementation includes an automated quickstart validation script:
+
+```bash
+scripts/validate-quickstart.sh
+```
+
+Validation status on 2026-05-17:
+
+- Lint, TypeScript build, unit tests, integration tests, and browser tests pass.
+- PDF export creates a non-empty local PDF.
+- Word export creates a non-empty local DOCX.
+- Publish mode creates exactly two PNG files for `examples/sample.md`.
+- No manual validation gaps are recorded for the initial local workflow.

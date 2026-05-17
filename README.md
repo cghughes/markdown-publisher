@@ -64,6 +64,62 @@ You can also run the preview without installing `mp`:
 npm run dev -- preview ./examples/sample.md
 ```
 
+## Export Documents
+
+Export a PDF:
+
+```bash
+mp export ./examples/sample.md --format pdf --output ./examples/out/sample.pdf
+```
+
+Export a Word document:
+
+```bash
+mp export ./examples/sample.md --format word --output ./examples/out/sample.docx
+```
+
+The export commands use the same markdown parsing and stylesheet inputs as preview
+mode:
+
+```bash
+mp export ./examples/sample.md --format pdf \
+  --document-style ./examples/document.css \
+  --diagram-style ./examples/diagram.css \
+  --output ./examples/out/styled-sample.pdf
+```
+
+## Publish Diagram PNGs
+
+Generate one PNG file for each Mermaid diagram in a markdown file:
+
+```bash
+mp publish ./examples/sample.md --output ./examples/out/linkedin-images
+```
+
+If the markdown file has no Mermaid diagrams, publish mode completes with zero
+generated files.
+
+## Validation
+
+Run all project checks:
+
+```bash
+npm run check
+npm run test:browser
+```
+
+Run the quickstart validation script:
+
+```bash
+scripts/validate-quickstart.sh
+```
+
+Remove generated example outputs:
+
+```bash
+scripts/clean-artifacts.sh
+```
+
 ## Development Process
 
 This project uses GitHub Spec Kit for spec-driven development. The initial product

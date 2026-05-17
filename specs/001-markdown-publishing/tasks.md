@@ -177,12 +177,12 @@ the output directory contains exactly one non-empty PNG per Mermaid diagram.
 **Purpose**: Documentation, validation, and release readiness after all selected
 user stories are complete.
 
-- [ ] T063 [P] Update user-facing usage documentation in `README.md`
-- [ ] T064 [P] Add quickstart validation script in `scripts/validate-quickstart.sh`
-- [ ] T065 Run full quickstart validation and record any manual gaps in `specs/001-markdown-publishing/quickstart.md`
-- [ ] T066 [P] Add generated output cleanup helpers in `scripts/clean-artifacts.sh`
-- [ ] T067 Review privacy and local-only behavior against the constitution in `.specify/memory/constitution.md`
-- [ ] T068 Run all unit, integration, and browser tests through npm scripts in `package.json`
+- [X] T063 [P] Update user-facing usage documentation in `README.md`
+- [X] T064 [P] Add quickstart validation script in `scripts/validate-quickstart.sh`
+- [X] T065 Run full quickstart validation and record any manual gaps in `specs/001-markdown-publishing/quickstart.md`
+- [X] T066 [P] Add generated output cleanup helpers in `scripts/clean-artifacts.sh`
+- [X] T067 Review privacy and local-only behavior against the constitution in `.specify/memory/constitution.md`
+- [X] T068 Run all unit, integration, and browser tests through npm scripts in `package.json`
 
 ---
 
