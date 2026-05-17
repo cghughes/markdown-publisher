@@ -15,6 +15,55 @@ markdown files that include embedded Mermaid diagrams.
 - Generate separate PNG images for Mermaid diagrams in publish mode so they can be
   uploaded to LinkedIn.
 
+## Run Preview
+
+Prerequisites:
+
+- Node.js 20.17.0 or newer
+- npm
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Install the `mp` terminal command:
+
+```bash
+npm run install:mp
+```
+
+Preview a markdown file:
+
+```bash
+mp --preview ./examples/sample.md
+```
+
+The command prints a localhost URL. Open that URL in a browser to view the rendered
+markdown file. The preview refreshes automatically when the source markdown file
+is saved.
+
+Preview with separate document and Mermaid diagram stylesheets:
+
+```bash
+mp --preview ./examples/sample.md \
+  --document-style ./examples/document.css \
+  --diagram-style ./examples/diagram.css
+```
+
+Use a specific local port:
+
+```bash
+mp --preview ./examples/sample.md --port 4821
+```
+
+You can also run the preview without installing `mp`:
+
+```bash
+npm run dev -- preview ./examples/sample.md
+```
+
 ## Development Process
 
 This project uses GitHub Spec Kit for spec-driven development. The initial product

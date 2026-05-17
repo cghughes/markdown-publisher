@@ -11,6 +11,33 @@ interface PreviewCommandOptions {
   port?: string;
 }
 
+export async function runPreviewCommand(inputFile: string, options: PreviewCommandOptions = {}): Promise<void> {
+  const port = Number.parseInt(options.port ?? String(DEFAULT_PORT), 10);
+
+  try {
+    const session = await startPreviewSession(inputFile, {
+      host: options.host ?? DEFAULT_HOST,
+      port,
+      documentStyle: options.documentStyle,
+      diagramStyle: options.diagramStyle
+    });
+
+    process.stdout.write(`Preview available at ${session.url}\n`);
+    process.stdout.write("Press Ctrl+C to stop preview.\n");
+
+    const shutdown = async () => {
+      await session.close();
+      process.exit(0);
+    };
+
+    process.once("SIGINT", shutdown);
+    process.once("SIGTERM", shutdown);
+  } catch (error) {
+    process.stderr.write(`${formatError(error)}\n`);
+    process.exitCode = 1;
+  }
+}
+
 export function registerPreviewCommand(program: Command): void {
   program
     .command("preview")
@@ -19,30 +46,5 @@ export function registerPreviewCommand(program: Command): void {
     .option("--diagram-style <path>", "Stylesheet for Mermaid diagrams")
     .option("--host <host>", "Local host to bind", DEFAULT_HOST)
     .option("--port <number>", "Local port to bind", String(DEFAULT_PORT))
-    .action(async (inputFile: string, options: PreviewCommandOptions) => {
-      const port = Number.parseInt(options.port ?? String(DEFAULT_PORT), 10);
-
-      try {
-        const session = await startPreviewSession(inputFile, {
-          host: options.host ?? DEFAULT_HOST,
-          port,
-          documentStyle: options.documentStyle,
-          diagramStyle: options.diagramStyle
-        });
-
-        process.stdout.write(`Preview available at ${session.url}\n`);
-        process.stdout.write("Press Ctrl+C to stop preview.\n");
-
-        const shutdown = async () => {
-          await session.close();
-          process.exit(0);
-        };
-
-        process.once("SIGINT", shutdown);
-        process.once("SIGTERM", shutdown);
-      } catch (error) {
-        process.stderr.write(`${formatError(error)}\n`);
-        process.exitCode = 1;
-      }
-    });
+    .action(runPreviewCommand);
 }

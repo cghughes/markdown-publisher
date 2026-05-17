@@ -4,7 +4,10 @@ import express, { type Express } from "express";
 
 import type { PreviewSession } from "../render/document-model.js";
 import { renderDocumentHtml } from "../render/markdown.js";
+import { getProjectRoot } from "../shared/project-root.js";
 import type { PreviewEvents } from "./preview-events.js";
+
+const projectRoot = getProjectRoot(import.meta.url);
 
 export interface RouteContext {
   host: string;
@@ -58,7 +61,7 @@ export function registerRoutes(app: Express, context: RouteContext): void {
     }
   });
 
-  app.use("/vendor", express.static(path.join(process.cwd(), "node_modules/mermaid/dist")));
+  app.use("/vendor", express.static(path.join(projectRoot, "node_modules/mermaid/dist")));
 
   app.get("/events", (_request, response) => {
     if (!context.events) {
@@ -72,5 +75,5 @@ export function registerRoutes(app: Express, context: RouteContext): void {
 
 async function readPreviewAsset(fileName: string): Promise<string> {
   const { readFile } = await import("node:fs/promises");
-  return readFile(path.join(process.cwd(), "src/preview", fileName), "utf8");
+  return readFile(path.join(projectRoot, "src/preview", fileName), "utf8");
 }

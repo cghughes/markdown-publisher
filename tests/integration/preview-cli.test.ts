@@ -43,6 +43,26 @@ describe("preview CLI", () => {
     expect(payload.renderedHtml).toContain("class=\"mermaid\"");
     expect(payload.diagrams).toHaveLength(2);
   }, 10_000);
+
+  it("supports the mp-style --preview option", async () => {
+    const port = await getFreePort();
+    const samplePath = path.join(projectRoot, "examples/sample.md");
+
+    child = spawn(
+      process.execPath,
+      ["node_modules/tsx/dist/cli.mjs", "src/cli/index.ts", "--preview", samplePath, "--port", String(port)],
+      {
+        cwd: projectRoot,
+        env: {
+          ...process.env,
+          PATH: `/usr/local/opt/node/bin:${process.env.PATH ?? ""}`
+        }
+      }
+    );
+
+    const output = await waitForOutput(child, "Preview available at");
+    expect(output).toContain(`http://127.0.0.1:${port}`);
+  }, 10_000);
 });
 
 function waitForOutput(process: ChildProcessWithoutNullStreams, text: string): Promise<string> {

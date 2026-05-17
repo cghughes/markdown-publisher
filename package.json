@@ -4,11 +4,13 @@
   "description": "Local-first CLI and web tool for previewing and publishing markdown with Mermaid diagrams.",
   "type": "module",
   "bin": {
-    "markdown-publisher": "./dist/cli/index.js"
+    "markdown-publisher": "./dist/src/cli/index.js",
+    "mp": "./dist/src/cli/index.js"
   },
   "scripts": {
     "dev": "tsx src/cli/index.ts",
     "build": "tsc -p tsconfig.json",
+    "install:mp": "scripts/install-mp.sh",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
