@@ -3,6 +3,7 @@ import { Command } from "commander";
 
 import { registerExportCommand } from "./commands/export.js";
 import { registerPreviewCommand } from "./commands/preview.js";
+import { registerPublishCommand } from "./commands/publish.js";
 import { formatError } from "../shared/errors.js";
 
 export function createCli(): Command {
@@ -29,6 +30,7 @@ Examples:
 
   registerPreviewCommand(program);
   registerExportCommand(program);
+  registerPublishCommand(program);
 
   return program;
 }

@@ -92,3 +92,23 @@ export async function resolveOutputFile(
 
   return finalPath;
 }
+
+export async function resolvePublishDirectory(sourcePath: string, requestedOutput?: string): Promise<string> {
+  const directory = requestedOutput
+    ? resolvePath(requestedOutput)
+    : `${defaultOutputBase(sourcePath)}-diagrams`;
+
+  try {
+    await mkdir(directory, { recursive: true });
+    await access(directory);
+  } catch (error) {
+    throw outputUnwritable(directory, error instanceof Error ? error.message : undefined);
+  }
+
+  return directory;
+}
+
+export function diagramPngPath(outputDirectory: string, documentBaseName: string, diagramIndex: number): string {
+  const padded = String(diagramIndex).padStart(2, "0");
+  return path.join(outputDirectory, `${documentBaseName}-diagram-${padded}.png`);
+}

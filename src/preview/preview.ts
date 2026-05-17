@@ -51,7 +51,7 @@ function setupExportControls() {
     const format = target.dataset.exportFormat;
     if (!format) return;
 
-    const endpoint = format === "word" ? "/exports/word" : "/exports/pdf";
+    const endpoint = format === "word" ? "/exports/word" : format === "publish" ? "/publish/diagrams" : "/exports/pdf";
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -154,19 +154,19 @@ the output directory contains exactly one non-empty PNG per Mermaid diagram.
 
 ### Tests for User Story 4
 
-- [ ] T053 [P] [US4] Add CLI publish contract tests in `tests/integration/publish-cli.test.ts`
-- [ ] T054 [P] [US4] Add web publish route tests in `tests/integration/publish-web.test.ts`
-- [ ] T055 [P] [US4] Add browser PNG generation validation in `tests/browser/publish-png.spec.ts`
-- [ ] T056 [P] [US4] Add no-diagrams publish behavior test in `tests/integration/publish-empty.test.ts`
+- [X] T053 [P] [US4] Add CLI publish contract tests in `tests/integration/publish-cli.test.ts`
+- [X] T054 [P] [US4] Add web publish route tests in `tests/integration/publish-web.test.ts`
+- [X] T055 [P] [US4] Add browser PNG generation validation in `tests/browser/publish-png.spec.ts`
+- [X] T056 [P] [US4] Add no-diagrams publish behavior test in `tests/integration/publish-empty.test.ts`
 
 ### Implementation for User Story 4
 
-- [ ] T057 [US4] Implement browser-backed Mermaid PNG generation in `src/export/publish-png.ts`
-- [ ] T058 [US4] Implement `publish` CLI command in `src/cli/commands/publish.ts`
-- [ ] T059 [US4] Add publish diagram web route in `src/server/routes.ts`
-- [ ] T060 [US4] Add publish controls and result display to the browser preview client in `src/preview/preview.ts`
-- [ ] T061 [US4] Add deterministic diagram PNG filename generation in `src/shared/paths.ts`
-- [ ] T062 [US4] Add no-diagrams and diagram-render failure messages in `src/shared/errors.ts`
+- [X] T057 [US4] Implement browser-backed Mermaid PNG generation in `src/export/publish-png.ts`
+- [X] T058 [US4] Implement `publish` CLI command in `src/cli/commands/publish.ts`
+- [X] T059 [US4] Add publish diagram web route in `src/server/routes.ts`
+- [X] T060 [US4] Add publish controls and result display to the browser preview client in `src/preview/preview.ts`
+- [X] T061 [US4] Add deterministic diagram PNG filename generation in `src/shared/paths.ts`
+- [X] T062 [US4] Add no-diagrams and diagram-render failure messages in `src/shared/errors.ts`
 
 **Checkpoint**: All user stories are independently functional.
 

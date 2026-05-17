@@ -5,6 +5,7 @@ import express, { type Express } from "express";
 import type { PreviewSession } from "../render/document-model.js";
 import { renderDocumentHtml } from "../render/markdown.js";
 import { runExportJob } from "../export/export-job.js";
+import { runPublishJob } from "../export/publish-job.js";
 import { getProjectRoot } from "../shared/project-root.js";
 import type { PreviewEvents } from "./preview-events.js";
 
@@ -61,6 +62,21 @@ export function registerRoutes(app: Express, context: RouteContext): void {
         document: session.document,
         stylesheets: session.stylesheets,
         format: "word",
+        output: request.body?.output,
+        trigger: "web"
+      });
+      response.json({ outputs: job.outputs });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post("/publish/diagrams", async (request, response, next) => {
+    try {
+      const session = await context.getSession();
+      const job = await runPublishJob({
+        document: session.document,
+        stylesheets: session.stylesheets,
         output: request.body?.output,
         trigger: "web"
       });

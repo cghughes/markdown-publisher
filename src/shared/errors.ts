@@ -70,3 +70,7 @@ export function mermaidRenderFailed(diagramIndex: number, detail?: string): Mark
 export function outputUnwritable(path: string, detail?: string): MarkdownPublisherError {
   return new MarkdownPublisherError("OUTPUT_UNWRITABLE", "Output path cannot be written", detail ?? path);
 }
+
+export function noDiagramsFound(path: string): MarkdownPublisherError {
+  return new MarkdownPublisherError("UNKNOWN_ERROR", "No Mermaid diagrams found", path);
+}
