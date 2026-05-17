@@ -100,16 +100,16 @@ styling affects only diagram render areas.
 
 ### Tests for User Story 2
 
-- [ ] T035 [P] [US2] Add CLI option tests for document and diagram stylesheet paths in `tests/integration/style-options.test.ts`
-- [ ] T036 [P] [US2] Add browser stylesheet separation test in `tests/browser/style-separation.spec.ts`
+- [X] T035 [P] [US2] Add CLI option tests for document and diagram stylesheet paths in `tests/integration/style-options.test.ts`
+- [X] T036 [P] [US2] Add browser stylesheet separation test in `tests/browser/style-separation.spec.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T037 [US2] Add document and diagram stylesheet options to preview command parsing in `src/cli/commands/preview.ts`
-- [ ] T038 [US2] Add StylesheetSet propagation through preview session configuration in `src/shared/config.ts`
-- [ ] T039 [US2] Inject document stylesheet content into preview responses in `src/server/routes.ts`
-- [ ] T040 [US2] Apply diagram stylesheet content only inside Mermaid render containers in `src/preview/preview.ts`
-- [ ] T041 [US2] Add stylesheet-specific failure messages in `src/shared/errors.ts`
+- [X] T037 [US2] Add document and diagram stylesheet options to preview command parsing in `src/cli/commands/preview.ts`
+- [X] T038 [US2] Add StylesheetSet propagation through preview session configuration in `src/shared/config.ts`
+- [X] T039 [US2] Inject document stylesheet content into preview responses in `src/server/routes.ts`
+- [X] T040 [US2] Apply diagram stylesheet content only inside Mermaid render containers in `src/preview/preview.ts`
+- [X] T041 [US2] Add stylesheet-specific failure messages in `src/shared/errors.ts`
 
 **Checkpoint**: User Stories 1 and 2 both work independently.
 
