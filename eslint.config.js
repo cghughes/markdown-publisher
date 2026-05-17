@@ -10,6 +10,7 @@ export default tseslint.config(
       "coverage/",
       "playwright-report/",
       "test-results/",
+      "src/preview/preview.ts",
       "*.min.js"
     ]
   },

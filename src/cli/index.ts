@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { Command } from "commander";
 
+import { registerPreviewCommand } from "./commands/preview.js";
 import { formatError } from "../shared/errors.js";
 
 export function createCli(): Command {
@@ -14,6 +15,8 @@ export function createCli(): Command {
   program.configureOutput({
     writeErr: (message) => process.stderr.write(message)
   });
+
+  registerPreviewCommand(program);
 
   return program;
 }

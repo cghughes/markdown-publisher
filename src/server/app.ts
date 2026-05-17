@@ -25,6 +25,7 @@ export async function createServer(context: RouteContext): Promise<ServerInstanc
     url: `http://${context.host}:${context.port}`,
     close: () =>
       new Promise((resolve, reject) => {
+        server.closeAllConnections();
         server.close((error) => (error ? reject(error) : resolve()));
       })
   };

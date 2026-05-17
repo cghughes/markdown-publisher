@@ -1,10 +1,13 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
+import MarkdownIt from "markdown-it";
+
 import { assertReadableFile } from "../shared/paths.js";
 import type { ContentBlock, MarkdownDocument, MermaidDiagram } from "./document-model.js";
 
 const MERMAID_FENCE_PATTERN = /```mermaid\s*\n([\s\S]*?)```/gim;
+const markdownRenderer = new MarkdownIt({ html: false, linkify: true, typographer: true });
 
 export async function loadMarkdownDocument(inputPath: string): Promise<MarkdownDocument> {
   const sourcePath = await assertReadableFile(inputPath);
@@ -53,4 +56,37 @@ export function parseMarkdownContent(rawMarkdown: string): Pick<MarkdownDocument
   }
 
   return { contentBlocks, diagrams };
+}
+
+export function renderDocumentHtml(document: MarkdownDocument): string {
+  return document.contentBlocks
+    .map((block) => {
+      if (block.type === "markdown") {
+        return markdownRenderer.render(block.source);
+      }
+
+      return renderMermaidContainer(block.diagram);
+    })
+    .join("\n");
+}
+
+function renderMermaidContainer(diagram: MermaidDiagram): string {
+  return [
+    `<figure class="diagram" data-diagram-id="${escapeAttribute(diagram.id)}">`,
+    `<pre class="mermaid">${escapeHtml(diagram.source)}</pre>`,
+    `<figcaption>Diagram ${diagram.index}</figcaption>`,
+    "</figure>"
+  ].join("");
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function escapeAttribute(value: string): string {
+  return escapeHtml(value).replaceAll("'", "&#39;");
 }

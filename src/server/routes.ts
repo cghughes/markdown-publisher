@@ -1,11 +1,16 @@
-import type { Express } from "express";
+import path from "node:path";
+
+import express, { type Express } from "express";
 
 import type { PreviewSession } from "../render/document-model.js";
+import { renderDocumentHtml } from "../render/markdown.js";
+import type { PreviewEvents } from "./preview-events.js";
 
 export interface RouteContext {
   host: string;
   port: number;
   getSession(): Promise<PreviewSession>;
+  events?: PreviewEvents;
 }
 
 export function registerRoutes(app: Express, context: RouteContext): void {
@@ -20,6 +25,7 @@ export function registerRoutes(app: Express, context: RouteContext): void {
         sourcePath: session.document.sourcePath,
         baseName: session.document.baseName,
         rawMarkdown: session.document.rawMarkdown,
+        renderedHtml: renderDocumentHtml(session.document),
         diagrams: session.document.diagrams,
         stylesheets: session.stylesheets
       });
@@ -27,4 +33,44 @@ export function registerRoutes(app: Express, context: RouteContext): void {
       next(error);
     }
   });
+
+  app.get("/", async (_request, response, next) => {
+    try {
+      response.type("html").send(await readPreviewAsset("index.html"));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get("/assets/preview.js", async (_request, response, next) => {
+    try {
+      response.type("application/javascript").send(await readPreviewAsset("preview.ts"));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get("/assets/preview.css", async (_request, response, next) => {
+    try {
+      response.type("text/css").send(await readPreviewAsset("preview.css"));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.use("/vendor", express.static(path.join(process.cwd(), "node_modules/mermaid/dist")));
+
+  app.get("/events", (_request, response) => {
+    if (!context.events) {
+      response.status(404).end();
+      return;
+    }
+
+    context.events.attachEventStream(response);
+  });
+}
+
+async function readPreviewAsset(fileName: string): Promise<string> {
+  const { readFile } = await import("node:fs/promises");
+  return readFile(path.join(process.cwd(), "src/preview", fileName), "utf8");
 }

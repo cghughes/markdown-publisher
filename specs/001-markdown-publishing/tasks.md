@@ -70,20 +70,20 @@ the browser updates within 2 seconds.
 
 ### Tests for User Story 1
 
-- [ ] T024 [P] [US1] Add CLI preview contract tests in `tests/integration/preview-cli.test.ts`
-- [ ] T025 [P] [US1] Add browser render test for markdown and Mermaid preview in `tests/browser/preview-render.spec.ts`
-- [ ] T026 [P] [US1] Add browser auto-refresh test for saved markdown changes in `tests/browser/preview-refresh.spec.ts`
+- [X] T024 [P] [US1] Add CLI preview contract tests in `tests/integration/preview-cli.test.ts`
+- [X] T025 [P] [US1] Add browser render test for markdown and Mermaid preview in `tests/browser/preview-render.spec.ts`
+- [X] T026 [P] [US1] Add browser auto-refresh test for saved markdown changes in `tests/browser/preview-refresh.spec.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T027 [US1] Implement preview HTML shell in `src/preview/index.html`
-- [ ] T028 [US1] Implement browser preview client rendering and refresh handling in `src/preview/preview.ts`
-- [ ] T029 [US1] Implement default preview styles in `src/preview/preview.css`
-- [ ] T030 [US1] Implement preview page and document data routes in `src/server/routes.ts`
-- [ ] T031 [US1] Implement file watching and refresh broadcasts in `src/server/preview-events.ts`
-- [ ] T032 [US1] Implement `preview` CLI command in `src/cli/commands/preview.ts`
-- [ ] T033 [US1] Wire the `preview` command into the CLI entry point in `src/cli/index.ts`
-- [ ] T034 [US1] Add preview error handling for missing files, Mermaid failures, and port conflicts in `src/shared/errors.ts`
+- [X] T027 [US1] Implement preview HTML shell in `src/preview/index.html`
+- [X] T028 [US1] Implement browser preview client rendering and refresh handling in `src/preview/preview.ts`
+- [X] T029 [US1] Implement default preview styles in `src/preview/preview.css`
+- [X] T030 [US1] Implement preview page and document data routes in `src/server/routes.ts`
+- [X] T031 [US1] Implement file watching and refresh broadcasts in `src/server/preview-events.ts`
+- [X] T032 [US1] Implement `preview` CLI command in `src/cli/commands/preview.ts`
+- [X] T033 [US1] Wire the `preview` command into the CLI entry point in `src/cli/index.ts`
+- [X] T034 [US1] Add preview error handling for missing files, Mermaid failures, and port conflicts in `src/shared/errors.ts`
 
 **Checkpoint**: User Story 1 is independently functional and satisfies the MVP.
 
