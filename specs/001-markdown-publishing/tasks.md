@@ -21,16 +21,16 @@ and testing of each story.
 
 **Purpose**: Initialize the TypeScript package, scripts, examples, and test layout.
 
-- [ ] T001 Create Node package metadata and npm scripts in `package.json`
-- [ ] T002 Create TypeScript compiler configuration in `tsconfig.json`
-- [ ] T003 [P] Create test runner configuration in `vitest.config.ts`
-- [ ] T004 [P] Create browser test configuration in `playwright.config.ts`
-- [ ] T005 [P] Configure linting in `eslint.config.js`
-- [ ] T006 [P] Configure repository ignores for build/export artifacts in `.gitignore`
-- [ ] T007 [P] Add sample markdown fixture with Mermaid diagrams in `examples/sample.md`
-- [ ] T008 [P] Add sample document stylesheet in `examples/document.css`
-- [ ] T009 [P] Add sample diagram stylesheet in `examples/diagram.css`
-- [ ] T010 [P] Add package entry point placeholder in `src/cli/index.ts`
+- [X] T001 Create Node package metadata and npm scripts in `package.json`
+- [X] T002 Create TypeScript compiler configuration in `tsconfig.json`
+- [X] T003 [P] Create test runner configuration in `vitest.config.ts`
+- [X] T004 [P] Create browser test configuration in `playwright.config.ts`
+- [X] T005 [P] Configure linting in `eslint.config.js`
+- [X] T006 [P] Configure repository ignores for build/export artifacts in `.gitignore`
+- [X] T007 [P] Add sample markdown fixture with Mermaid diagrams in `examples/sample.md`
+- [X] T008 [P] Add sample document stylesheet in `examples/document.css`
+- [X] T009 [P] Add sample diagram stylesheet in `examples/diagram.css`
+- [X] T010 [P] Add package entry point placeholder in `src/cli/index.ts`
 
 ---
 
@@ -41,19 +41,19 @@ foundations that all user stories depend on.
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T011 Define shared configuration types and defaults in `src/shared/config.ts`
-- [ ] T012 [P] Define user-facing error types and formatting helpers in `src/shared/errors.ts`
-- [ ] T013 [P] Define filesystem path resolution helpers in `src/shared/paths.ts`
-- [ ] T014 Define MarkdownDocument, MermaidDiagram, StylesheetSet, PreviewSession, ExportJob, and DiagramAsset types in `src/render/document-model.ts`
-- [ ] T015 Implement markdown file loading and fenced Mermaid block extraction in `src/render/markdown.ts`
-- [ ] T016 Implement stylesheet path validation and CSS loading in `src/render/stylesheets.ts`
-- [ ] T017 Implement Mermaid rendering abstraction and render-result errors in `src/render/mermaid.ts`
-- [ ] T018 Implement local HTTP server factory in `src/server/app.ts`
-- [ ] T019 Implement route registration shell for preview/export/publish actions in `src/server/routes.ts`
-- [ ] T020 Implement preview refresh event channel in `src/server/preview-events.ts`
-- [ ] T021 Implement CLI command registration and shared option parsing in `src/cli/index.ts`
-- [ ] T022 [P] Add markdown parsing fixture tests in `tests/unit/markdown.test.ts`
-- [ ] T023 [P] Add stylesheet loading fixture tests in `tests/unit/stylesheets.test.ts`
+- [X] T011 Define shared configuration types and defaults in `src/shared/config.ts`
+- [X] T012 [P] Define user-facing error types and formatting helpers in `src/shared/errors.ts`
+- [X] T013 [P] Define filesystem path resolution helpers in `src/shared/paths.ts`
+- [X] T014 Define MarkdownDocument, MermaidDiagram, StylesheetSet, PreviewSession, ExportJob, and DiagramAsset types in `src/render/document-model.ts`
+- [X] T015 Implement markdown file loading and fenced Mermaid block extraction in `src/render/markdown.ts`
+- [X] T016 Implement stylesheet path validation and CSS loading in `src/render/stylesheets.ts`
+- [X] T017 Implement Mermaid rendering abstraction and render-result errors in `src/render/mermaid.ts`
+- [X] T018 Implement local HTTP server factory in `src/server/app.ts`
+- [X] T019 Implement route registration shell for preview/export/publish actions in `src/server/routes.ts`
+- [X] T020 Implement preview refresh event channel in `src/server/preview-events.ts`
+- [X] T021 Implement CLI command registration and shared option parsing in `src/cli/index.ts`
+- [X] T022 [P] Add markdown parsing fixture tests in `tests/unit/markdown.test.ts`
+- [X] T023 [P] Add stylesheet loading fixture tests in `tests/unit/stylesheets.test.ts`
 
 **Checkpoint**: Foundation ready; user story implementation can start.
 
