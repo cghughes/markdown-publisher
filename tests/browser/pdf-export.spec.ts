@@ -25,8 +25,9 @@ test("exports a PDF through the browser preview web route", async ({ page }) => 
     expect(result.outputs).toEqual([output]);
     const stats = await stat(output);
     expect(stats.size).toBeGreaterThan(0);
-    const content = await readFile(output, "utf8");
-    expect(content.slice(0, 4)).toBe("%PDF");
+    const content = await readFile(output);
+    expect(content.subarray(0, 4).toString("utf8")).toBe("%PDF");
+    expect(content.toString("latin1")).toMatch(/\/Subtype\s*\/Image/);
   } finally {
     await session.close();
   }

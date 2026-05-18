@@ -18,7 +18,7 @@ describe("export CLI", () => {
     await runCli(["export", samplePath, "--format", "pdf"]);
     await runCli(["export", samplePath, "--format", "word"]);
 
-    await expectFile(pdfPath, "%PDF");
+    await expectPdfWithImage(pdfPath);
     await expectFile(wordPath, "PK");
   }, 20_000);
 
@@ -29,7 +29,7 @@ describe("export CLI", () => {
 
     await runCli(["export", samplePath, "--format", "pdf", "--output", pdfPath]);
 
-    await expectFile(pdfPath, "%PDF");
+    await expectPdfWithImage(pdfPath);
   }, 20_000);
 });
 
@@ -61,4 +61,12 @@ async function expectFile(filePath: string, signature: string): Promise<void> {
   expect(stats.size).toBeGreaterThan(0);
   const content = await readFile(filePath, "utf8");
   expect(content.slice(0, signature.length)).toBe(signature);
+}
+
+async function expectPdfWithImage(filePath: string): Promise<void> {
+  const stats = await stat(filePath);
+  expect(stats.size).toBeGreaterThan(0);
+  const content = await readFile(filePath);
+  expect(content.subarray(0, 4).toString("utf8")).toBe("%PDF");
+  expect(content.toString("latin1")).toMatch(/\/Subtype\s*\/Image/);
 }

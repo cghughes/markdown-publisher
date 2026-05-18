@@ -62,12 +62,16 @@ export function renderDocumentHtml(document: MarkdownDocument): string {
   return document.contentBlocks
     .map((block) => {
       if (block.type === "markdown") {
-        return markdownRenderer.render(block.source);
+        return renderMarkdownSource(block.source);
       }
 
       return renderMermaidContainer(block.diagram);
     })
     .join("\n");
+}
+
+export function renderMarkdownSource(source: string): string {
+  return markdownRenderer.render(source);
 }
 
 function renderMermaidContainer(diagram: MermaidDiagram): string {

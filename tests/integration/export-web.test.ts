@@ -20,7 +20,7 @@ describe("web export routes", () => {
 
       expect(pdfResponse.outputs).toEqual([pdfPath]);
       expect(wordResponse.outputs).toEqual([wordPath]);
-      await expectFile(pdfPath, "%PDF");
+      await expectPdfWithImage(pdfPath);
       await expectFile(wordPath, "PK");
     } finally {
       await session.close();
@@ -41,7 +41,7 @@ describe("web export routes", () => {
       expect(response.ok).toBe(true);
       const payload = await response.json();
       expect(payload.outputs).toEqual([path.join(defaultDirectory, "sample.pdf")]);
-      await expectFile(path.join(defaultDirectory, "sample.pdf"), "%PDF");
+      await expectPdfWithImage(path.join(defaultDirectory, "sample.pdf"));
     } finally {
       await session.close();
     }
@@ -64,4 +64,12 @@ async function expectFile(filePath: string, signature: string): Promise<void> {
   expect(stats.size).toBeGreaterThan(0);
   const content = await readFile(filePath, "utf8");
   expect(content.slice(0, signature.length)).toBe(signature);
+}
+
+async function expectPdfWithImage(filePath: string): Promise<void> {
+  const stats = await stat(filePath);
+  expect(stats.size).toBeGreaterThan(0);
+  const content = await readFile(filePath);
+  expect(content.subarray(0, 4).toString("utf8")).toBe("%PDF");
+  expect(content.toString("latin1")).toMatch(/\/Subtype\s*\/Image/);
 }
