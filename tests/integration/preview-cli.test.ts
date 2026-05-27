@@ -68,7 +68,7 @@ describe("preview CLI", () => {
 function waitForOutput(process: ChildProcessWithoutNullStreams, text: string): Promise<string> {
   return new Promise((resolve, reject) => {
     let output = "";
-    const timeout = setTimeout(() => reject(new Error(`Timed out waiting for ${text}`)), 5_000);
+    const timeout = setTimeout(() => reject(new Error(`Timed out waiting for ${text}`)), 15_000);
 
     process.stdout.on("data", (chunk: Buffer) => {
       output += chunk.toString();

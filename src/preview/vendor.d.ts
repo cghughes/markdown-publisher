@@ -10,4 +10,6 @@ declare module "/vendor/mermaid.esm.min.mjs" {
 
 interface Window {
   __markdownPublisherReady?: boolean;
+  __lastSpokenText?: string;
+  __lastReadPreviewText?: string;
 }
