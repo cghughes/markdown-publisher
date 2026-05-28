@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { loadStylesheets } from "../../src/render/stylesheets.js";
+import { DEFAULT_DIAGRAM_CSS, DEFAULT_DOCUMENT_CSS, loadStylesheets } from "../../src/render/stylesheets.js";
 
 describe("loadStylesheets", () => {
   it("loads document and diagram CSS independently", async () => {
@@ -20,13 +20,16 @@ describe("loadStylesheets", () => {
       diagramStylesheetPath: diagramPath
     });
 
-    expect(stylesheets.documentCss).toBe("body { color: black; }");
-    expect(stylesheets.diagramCss).toBe(".mermaid { color: blue; }");
+    expect(stylesheets.documentCss).toBe(`${DEFAULT_DOCUMENT_CSS}\nbody { color: black; }`);
+    expect(stylesheets.diagramCss).toBe(`${DEFAULT_DIAGRAM_CSS}\n.mermaid { color: blue; }`);
     expect(stylesheets.documentStylesheetPath).toBe(documentPath);
     expect(stylesheets.diagramStylesheetPath).toBe(diagramPath);
   });
 
-  it("allows missing optional stylesheet inputs", async () => {
-    await expect(loadStylesheets({})).resolves.toEqual({});
+  it("adds default markdown styles without optional stylesheet inputs", async () => {
+    await expect(loadStylesheets({})).resolves.toEqual({
+      documentCss: DEFAULT_DOCUMENT_CSS,
+      diagramCss: DEFAULT_DIAGRAM_CSS
+    });
   });
 });
