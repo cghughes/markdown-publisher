@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markdown Publisher Preview</title>
+    <link rel="stylesheet" href="/assets/preview.css" />
+  </head>
+  <body>
+    <nav id="toolbar" aria-label="Preview actions">
+      <button type="button" data-read-preview="true" aria-pressed="false">Read Preview</button>
+      <button type="button" data-export-format="pdf">Export PDF</button>
+      <button type="button" data-export-format="word">Export Word</button>
+      <button type="button" data-export-format="publish">Publish PNGs</button>
+    </nav>
+    <main id="document" aria-live="polite"></main>
+    <script type="module" src="/assets/preview.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+body {
+  color: #1f2933;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  color: #12355b;
+}
